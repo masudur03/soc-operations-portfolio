@@ -13,13 +13,13 @@
 
 ## 1. Initial Triage
 
-I reviewed the critical alert, which identified a suspicious Windows 11 Pro upgrade email sent to Dylan. The device action was **Allowed**, so I prioritized validating the email, determining whether the recipient interacted with it, and assessing potential endpoint compromise.
+Initial alert triage identified a suspicious Windows 11 Pro upgrade email addressed to Dylan. The device action was **Allowed**. Investigation priorities were email validation, recipient interaction, and potential endpoint compromise.
 
 ## 2. Investigation and Findings
 
 ### 2.1 Email Analysis
 
-I searched Email Security using the sender address from the alert. The email impersonated Microsoft, offered a free Windows 11 Pro upgrade, and used a countdown timer and multiple hyperlinks to encourage interaction. No attachments were identified.
+Email Security was queried using the sender address extracted from the alert. The email impersonated Microsoft, offered a free Windows 11 Pro upgrade, and used a countdown timer and multiple hyperlinks to encourage interaction. No attachments were identified.
 
 ![Phishing email](evidence/02-phishing-email.png)
 
@@ -29,27 +29,27 @@ The message also instructed the recipient to execute unknown clipboard contents 
 
 ### 2.2 Threat Intelligence
 
-I extracted the suspicious URL and checked its reputation in VirusTotal. Nine of 93 security vendors flagged it as malicious or associated with malware. Combined with the email content, this supported a malicious classification. The reputation report was dated December 8, 2026, after the simulated incident.
+The suspicious URL was extracted from the email and assessed using VirusTotal. Nine of 93 security vendors flagged it as malicious or associated with malware. Combined with the email content, this supported a malicious classification. The reputation report was dated December 8, 2026, after the simulated incident.
 
 ![VirusTotal analysis](evidence/04-virustotal-analysis.png)
 
-Following the playbook, I used the alert's Allowed device action to establish delivery and removed the malicious email from the recipient's mailbox.
+Following the playbook, the alert's Allowed device action indicated delivery. The malicious email was subsequently removed from the recipient's mailbox.
 
 ### 2.3 Network Log Analysis
 
-To determine whether the recipient accessed the phishing site, I searched Log Management for `windows-update.site`.
+To determine whether the recipient accessed the phishing site, Log Management was queried for `windows-update.site`.
 
-Proxy telemetry showed that internal IP `172.16.17.216` accessed the site on March 13, 2025, at 23:26, receiving HTTP 200 OK. The webmail referrer supported a link to the phishing email. I correlated the source IP with Endpoint Security to identify Dylan's workstation.
+Proxy telemetry showed that internal IP `172.16.17.216` accessed the site on March 13, 2025, at 23:26, receiving HTTP 200 OK. The webmail referrer supported a link to the phishing email. Correlation of the source IP with Endpoint Security asset records identified Dylan's workstation.
 
 ![Proxy log](evidence/05-proxy-log.png)
 
 ### 2.4 Endpoint Investigation
 
-To determine whether website access led to suspicious execution, I reviewed process activity around 23:26. An Explorer event at 23:26:19 showed an obfuscated PowerShell command with a hidden-window argument and deceptive reCAPTCHA text.
+To determine whether website access led to suspicious execution, endpoint process activity around 23:26 was examined. An Explorer event at 23:26:19 showed an obfuscated PowerShell command with a hidden-window argument and deceptive reCAPTCHA text.
 
 ![PowerShell execution](evidence/06-powershell-execution.png)
 
-I pivoted on the MSHTA reference in the command and examined the process history. At 23:26:20, `mshta.exe` (PID 7284) was recorded with PowerShell as its parent.
+The MSHTA reference in the command provided a pivot for further process history analysis. At 23:26:20, `mshta.exe` (PID 7284) was recorded with PowerShell as its parent.
 
 ![MSHTA process execution](evidence/07-mshta-execution.png)
 
@@ -59,7 +59,7 @@ Additional PowerShell telemetry exposed a command referencing the remote resourc
 
 ### 2.5 Process-to-Network Correlation
 
-I searched Log Management for the newly identified domain. Firewall telemetry showed an allowed outbound HTTPS GET request from `172.16.17.216` to `172.67.139.19`. The process name and PID matched the MSHTA process in EDR, correlating suspicious execution with the remote request.
+Log Management was queried for the newly identified domain to determine whether the endpoint contacted the suspected payload delivery infrastructure. Firewall telemetry showed an allowed outbound HTTPS GET request from `172.16.17.216` to `172.67.139.19`. The process name and PID matched the MSHTA process in EDR, correlating suspicious execution with the remote request.
 
 ![Firewall log](evidence/09-firewall-log.png)
 
