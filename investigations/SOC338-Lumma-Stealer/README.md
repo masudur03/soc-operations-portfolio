@@ -95,8 +95,6 @@ Public URLs and email indicators are defanged to prevent accidental access.
 
 ## 5. Analyst Report
 
-*Submitted analyst notes, with spelling, formatting, and indicator defanging corrected for publication.*
-
 ### Alert Summary
 
 A critical phishing alert was triggered involving a fake Windows 11 Pro upgrade email delivered to Dylan at `dylan@letsdefend.io` from `update[@]windows-update[.]site`. The email contained suspicious hyperlinks and instructions consistent with ClickFix social engineering.
