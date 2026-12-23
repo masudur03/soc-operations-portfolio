@@ -11,6 +11,10 @@
 
 ![Initial alert](evidence/01-initial-alert.png)
 
+## Investigation Summary
+
+A phishing email impersonating Microsoft led to malicious website access and suspicious PowerShell and MSHTA execution on Dylan's workstation. Correlation of endpoint and firewall telemetry confirmed an outbound request to suspected payload delivery infrastructure. The email was removed, the workstation was isolated, and the alert was closed as a True Positive with a 100% simulation success rate. Payload execution, DLL side-loading, and data exfiltration remain unverified.
+
 ## 1. Initial Triage
 
 Initial alert triage identified a suspicious Windows 11 Pro upgrade email addressed to Dylan. The device action was **Allowed**. Investigation priorities were email validation, recipient interaction, and potential endpoint compromise.
@@ -37,7 +41,7 @@ Following the playbook, the alert's Allowed device action indicated delivery. Th
 
 ### 2.3 Network Log Analysis
 
-To determine whether the recipient accessed the phishing site, Log Management was queried for `windows-update.site`.
+To determine whether the recipient accessed the phishing site, Log Management was queried for `windows-update[.]site`.
 
 Proxy telemetry showed that internal IP `172.16.17.216` accessed the site on March 13, 2025, at 23:26, receiving HTTP 200 OK. The webmail referrer supported a link to the phishing email. Correlation of the source IP with Endpoint Security asset records identified Dylan's workstation.
 
