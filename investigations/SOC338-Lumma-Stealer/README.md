@@ -1,14 +1,5 @@
 # SOC338 — Lumma Stealer: DLL Side-Loading via ClickFix Phishing
 
-| Alert Details | Information |
-| --- | --- |
-| Alert ID | SOC338 |
-| Alert Date | March 13, 2025 |
-| Severity | Critical |
-| Incident Type | Data Leakage |
-| Platform | Hack The Box SOC Range |
-| Classification | True Positive |
-
 ![Initial alert](evidence/01-initial-alert.png)
 
 ## Investigation Summary
