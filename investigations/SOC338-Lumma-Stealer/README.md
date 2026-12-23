@@ -6,6 +6,8 @@
 
 A phishing email impersonating Microsoft led to malicious website access and suspicious PowerShell and MSHTA execution on Dylan's workstation. Correlation of endpoint and firewall telemetry confirmed an outbound request to suspected payload delivery infrastructure. The email was removed, the workstation was isolated, and the alert was closed as a True Positive with a 100% simulation success rate. Payload execution, DLL side-loading, and data exfiltration remain unverified.
 
+**Playbook:** [Phishing Response Playbook](./playbook.md)
+
 ## 1. Initial Triage
 
 Initial alert triage identified a suspicious Windows 11 Pro upgrade email addressed to Dylan. The device action was **Allowed**. Investigation priorities were email validation, recipient interaction, and potential endpoint compromise.
